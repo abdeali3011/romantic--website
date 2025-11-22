@@ -5,7 +5,9 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
 const DB_FILE = path.join(__dirname, 'db.json');
 
 // Middleware
@@ -224,3 +226,4 @@ app.listen(PORT, () => {
   console.log(`📁 Database file: ${DB_FILE}`);
 
 });
+
