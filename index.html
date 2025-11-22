@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- ========== LANDING PAGE ========== -->
+    <div id="landingPage" class="screen active">
+        <div class="welcome-container">
+            <!-- 🔧 CUSTOMIZATION: Change welcome text here -->
+            <h1 class="welcome-text">Welcome to Our World</h1>
+            <p class="welcome-subtitle">A place where love lives forever</p>
+            <button class="enter-btn" onclick="showPasswordModal()">Enter</button>
+        </div>
+    </div>
+
+    <!-- ========== PASSWORD MODAL ========== -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content password-modal">
+            <h2>Enter the Secret Code</h2>
+            <p>Only those who know our special number may enter</p>
+            <input type="password" id="passwordInput" placeholder="Enter password" maxlength="5">
+            <p id="passwordError" class="error-message"></p>
+            <button onclick="checkPassword()">Unlock</button>
+        </div>
+    </div>
+
+    <!-- ========== WELCOME MESSAGE MODAL ========== -->
+    <div id="welcomeMessageModal" class="modal">
+        <div class="modal-content welcome-modal">
+            <div class="close-btn" onclick="closeModal('welcomeMessageModal')">&times;</div>
+            <h2 id="welcomeMessageTitle">Welcome!</h2>
+            <p id="welcomeMessageText"></p>
+            <button onclick="closeModal('welcomeMessageModal')">Continue</button>
+        </div>
+    </div>
+
+    <!-- ========== BIRTHDAY MODAL ========== -->
+    <div id="birthdayModal" class="modal">
+        <div class="modal-content birthday-modal">
+            <div class="birthday-animation">
+                <div class="balloon balloon-1"></div>
+                <div class="balloon balloon-2"></div>
+                <div class="balloon balloon-3"></div>
+            </div>
+            <!-- 🔧 CUSTOMIZATION: Change birthday message here -->
+            <h1 class="birthday-title">🎉 Happy Birthday! 🎉</h1>
+            <p class="birthday-message">
+                Today is your special day, and I want you to know how incredibly blessed I am to have you in my life. 
+                May this year bring you endless joy, love, and beautiful moments. You deserve all the happiness in the world!
+            </p>
+            <button onclick="closeModal('birthdayModal')">Thank You! ❤️</button>
+        </div>
+    </div>
+
+    <!-- ========== OUTDOOR SCENE ========== -->
+    <div id="outdoorScene" class="screen">
+        <svg viewBox="0 0 1200 800" class="scene-svg">
+            <!-- Sky Background -->
+            <defs>
+                <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#1e1f42;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#8e44ad;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="groundGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#2c5f2d;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#1a3a1b;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            
+            <!-- Sky -->
+            <rect width="1200" height="600" fill="url(#skyGradient)"/>
+            
+            <!-- Sun (daytime) -->
+            <g id="sun" class="celestial-body">
+                <circle cx="1000" cy="120" r="60" fill="#FFD700" opacity="0.9"/>
+                <circle cx="1000" cy="120" r="70" fill="#FFD700" opacity="0.3"/>
+                <circle cx="1000" cy="120" r="80" fill="#FFD700" opacity="0.1"/>
+            </g>
+            
+            <!-- Moon (nighttime) -->
+            <g id="moon" class="celestial-body" style="display:none;">
+                <circle cx="1000" cy="120" r="50" fill="#f0f0f0"/>
+                <circle cx="1015" cy="115" r="45" fill="#1e1f42"/>
+                <circle cx="990" cy="110" r="8" fill="#d0d0d0" opacity="0.5"/>
+                <circle cx="1005" cy="130" r="12" fill="#d0d0d0" opacity="0.5"/>
+            </g>
+            
+            <!-- Stars (nighttime only) -->
+            <g id="stars" style="display:none;">
+                <circle cx="100" cy="80" r="2" fill="white" class="star"/>
+                <circle cx="250" cy="120" r="2" fill="white" class="star"/>
+                <circle cx="400" cy="60" r="2" fill="white" class="star"/>
+                <circle cx="550" cy="100" r="2" fill="white" class="star"/>
+                <circle cx="700" cy="70" r="2" fill="white" class="star"/>
+                <circle cx="850" cy="110" r="2" fill="white" class="star"/>
+                <circle cx="150" cy="150" r="2" fill="white" class="star"/>
+                <circle cx="320" cy="90" r="2" fill="white" class="star"/>
+            </g>
+            
+            <!-- Mountains in background -->
+            <polygon points="0,400 200,200 400,400" fill="#6a4c93" onclick="showTimelineModal()"/>
+            <polygon points="300,400 550,150 800,400" fill="#8e44ad" onclick="showTimelineModal()"/>
+            <polygon points="650,400 900,180 1200,400" fill="#9b59b6" onclick="showTimelineModal()"/>
+            
+            <!-- Ground -->
+            <rect y="400" width="1200" height="400" fill="url(#groundGradient)"/>
+            
+            <!-- Pathway -->
+            <path d="M 600 800 Q 580 650 560 500 Q 550 400 540 300" 
+                  stroke="#8B7355" stroke-width="80" fill="none" 
+                  opacity="0.6" onclick="showTimelineModal()" class="clickable-path"/>
+            <path d="M 600 800 Q 580 650 560 500 Q 550 400 540 300" 
+                  stroke="#A0826D" stroke-width="60" fill="none" 
+                  opacity="0.8" onclick="showTimelineModal()" class="clickable-path"/>
+            
+            <!-- Stones beside pathway -->
+            <ellipse cx="480" cy="550" rx="30" ry="20" fill="#696969" onclick="showMemoryModal()" class="clickable"/>
+            <ellipse cx="520" cy="580" rx="25" ry="18" fill="#808080" onclick="showMemoryModal()" class="clickable"/>
+            <ellipse cx="640" cy="520" rx="28" ry="19" fill="#696969" onclick="showMemoryModal()" class="clickable"/>
+            <ellipse cx="680" cy="555" rx="32" ry="21" fill="#808080" onclick="showMemoryModal()" class="clickable"/>
+            
+            <!-- Cloud -->
+            <g onclick="showDreamModal()" class="clickable cloud-group">
+                <ellipse cx="200" cy="150" rx="50" ry="30" fill="white" opacity="0.8"/>
+                <ellipse cx="240" cy="140" rx="60" ry="35" fill="white" opacity="0.8"/>
+                <ellipse cx="280" cy="150" rx="50" ry="30" fill="white" opacity="0.8"/>
+            </g>
+            
+            <!-- House -->
+            <g onclick="goToIndoorScene()" class="clickable house-group">
+                <!-- House base -->
+                <rect x="800" y="500" width="250" height="200" fill="#8B4513"/>
+                <!-- Roof -->
+                <polygon points="775,500 925,400 1075,500" fill="#654321"/>
+                <!-- Door -->
+                <rect x="900" y="580" width="60" height="100" fill="#3d2817" rx="5"/>
+                <circle cx="945" cy="635" r="4" fill="#FFD700"/>
+                <!-- Windows -->
+                <rect x="830" y="530" width="50" height="50" fill="#87CEEB" opacity="0.7"/>
+                <rect x="980" y="530" width="50" height="50" fill="#87CEEB" opacity="0.7"/>
+                <line x1="855" y1="530" x2="855" y2="580" stroke="#654321" stroke-width="2"/>
+                <line x1="830" y1="555" x2="880" y2="555" stroke="#654321" stroke-width="2"/>
+                <line x1="1005" y1="530" x2="1005" y2="580" stroke="#654321" stroke-width="2"/>
+                <line x1="980" y1="555" x2="1030" y2="555" stroke="#654321" stroke-width="2"/>
+                <!-- Chimney -->
+                <rect x="960" y="420" width="30" height="80" fill="#8B4513"/>
+            </g>
+            
+            <!-- Mailbox -->
+            <g onclick="showLettersModal()" class="clickable mailbox-group">
+                <rect x="720" y="600" width="50" height="70" fill="#DC143C"/>
+                <path d="M 720 600 Q 745 580 770 600" fill="#DC143C"/>
+                <rect x="735" y="670" width="6" height="30" fill="#654321"/>
+                <circle cx="760" cy="635" r="3" fill="white"/>
+            </g>
+            
+            <!-- Birds and Wooden Sign -->
+            <g id="birdsGroup">
+                <!-- Bird 1 -->
+                <g class="bird bird-1" transform="translate(0,0)">
+                    <path d="M 300 250 Q 290 245 280 250" stroke="#1e1f42" stroke-width="2" fill="none"/>
+                    <path d="M 300 250 Q 310 245 320 250" stroke="#1e1f42" stroke-width="2" fill="none"/>
+                    <circle cx="300" cy="248" r="1.5" fill="#1e1f42"/>
+                </g>
+                
+                <!-- Bird 2 -->
+                <g class="bird bird-2" transform="translate(0,0)">
+                    <path d="M 350 230 Q 340 225 330 230" stroke="#1e1f42" stroke-width="2" fill="none"/>
+                    <path d="M 350 230 Q 360 225 370 230" stroke="#1e1f42" stroke-width="2" fill="none"/>
+                    <circle cx="350" cy="228" r="1.5" fill="#1e1f42"/>
+                </g>
+                
+                <!-- Wooden Sign -->
+                <g onclick="showBirdCountModal()" class="clickable sign-group">
+                    <rect x="250" y="300" width="180" height="60" fill="#8B7355" rx="5"/>
+                    <rect x="255" y="305" width="170" height="50" fill="#A0826D" rx="3"/>
+                    <text x="340" y="335" text-anchor="middle" font-family="'Segoe UI', Arial" font-size="14" fill="#3d2817" font-weight="bold">
+                        Want to increase
+                    </text>
+                    <text x="340" y="350" text-anchor="middle" font-family="'Segoe UI', Arial" font-size="14" fill="#3d2817" font-weight="bold">
+                        the count?
+                    </text>
+                    <rect x="315" y="360" width="12" height="50" fill="#654321"/>
+                </g>
+            </g>
+        </svg>
+        
+        <!-- Scene Navigation Button -->
+        <button class="scene-nav-btn" onclick="goToIndoorScene()">Enter House →</button>
+    </div>
+
+    <!-- ========== INDOOR SCENE ========== -->
+    <div id="indoorScene" class="screen">
+        <svg viewBox="0 0 1200 800" class="scene-svg">
+            <!-- Room Background -->
+            <rect width="1200" height="800" fill="#f5e6d3"/>
+            
+            <!-- Floor -->
+            <rect y="650" width="1200" height="150" fill="#8B7355"/>
+            <line x1="0" y1="650" x2="1200" y2="650" stroke="#654321" stroke-width="3"/>
+            
+            <!-- Back Wall -->
+            <rect x="0" y="0" width="1200" height="650" fill="#e8d5b7"/>
+            
+            <!-- Window -->
+            <g onclick="showWindowFeature()" class="clickable window-group">
+                <rect x="100" y="100" width="300" height="350" fill="#87CEEB" opacity="0.6"/>
+                <rect x="105" y="105" width="290" height="340" fill="#b0d4f1" opacity="0.4"/>
+                <!-- Window frame -->
+                <rect x="100" y="100" width="300" height="350" fill="none" stroke="#654321" stroke-width="8"/>
+                <line x1="250" y1="100" x2="250" y2="450" stroke="#654321" stroke-width="8"/>
+                <line x1="100" y1="275" x2="400" y2="275" stroke="#654321" stroke-width="8"/>
+                <!-- Curtains (animated) -->
+                <path d="M 100 100 Q 120 200 100 450" fill="#8e44ad" opacity="0.7" class="curtain curtain-left"/>
+                <path d="M 400 100 Q 380 200 400 450" fill="#8e44ad" opacity="0.7" class="curtain curtain-right"/>
+            </g>
+            
+            <!-- Fireplace -->
+            <g class="fireplace-group">
+                <rect x="850" y="350" width="250" height="300" fill="#8B4513"/>
+                <rect x="870" y="380" width="210" height="200" fill="#3d2817"/>
+                <rect x="820" y="320" width="310" height="30" fill="#654321"/>
+                <!-- Fire (animated glow) -->
+                <g onclick="showWarmFeature()" class="clickable fire-group">
+                    <ellipse cx="975" cy="520" rx="60" ry="40" fill="#ff6b35" opacity="0.8" class="fire-glow"/>
+                    <ellipse cx="975" cy="520" rx="40" ry="30" fill="#ffd700" opacity="0.9" class="fire-glow"/>
+                    <ellipse cx="975" cy="520" rx="20" ry="20" fill="#fff" opacity="0.7" class="fire-glow"/>
+                </g>
+            </g>
+            
+            <!-- Table with Cups (Shuffle Game) -->
+            <g onclick="showShuffleGame()" class="clickable table-group">
+                <!-- Table -->
+                <ellipse cx="600" cy="580" rx="180" ry="80" fill="#A0826D"/>
+                <rect x="420" y="580" width="360" height="20" fill="#8B7355"/>
+                <rect x="450" y="600" width="40" height="50" fill="#8B7355"/>
+                <rect x="710" y="600" width="40" height="50" fill="#8B7355"/>
+                
+                <!-- Three Cups -->
+                <g class="cup" id="cup1">
+                    <ellipse cx="500" cy="540" rx="30" ry="15" fill="#DC143C"/>
+                    <path d="M 470 540 L 475 500 L 525 500 L 530 540" fill="#DC143C"/>
+                </g>
+                <g class="cup" id="cup2">
+                    <ellipse cx="600" cy="540" rx="30" ry="15" fill="#DC143C"/>
+                    <path d="M 570 540 L 575 500 L 625 500 L 630 540" fill="#DC143C"/>
+                </g>
+                <g class="cup" id="cup3">
+                    <ellipse cx="700" cy="540" rx="30" ry="15" fill="#DC143C"/>
+                    <path d="M 670 540 L 675 500 L 725 500 L 730 540" fill="#DC143C"/>
+                </g>
+            </g>
+            
+            <!-- Shelf with Card Box (Card Game) -->
+            <g onclick="showCardGame()" class="clickable shelf-group">
+                <rect x="100" y="500" width="250" height="20" fill="#8B7355"/>
+                <rect x="90" y="520" width="10" height="100" fill="#654321"/>
+                <rect x="350" y="520" width="10" height="100" fill="#654321"/>
+                <!-- Card Box -->
+                <rect x="170" y="460" width="100" height="40" fill="#8e44ad" rx="3"/>
+                <rect x="175" y="465" width="90" height="30" fill="#9b59b6" rx="2"/>
+                <text x="220" y="485" text-anchor="middle" font-family="Arial" font-size="12" fill="white" font-weight="bold">Cards</text>
+            </g>
+            
+            <!-- Desk with Diary (Missing Line Game) -->
+            <g onclick="showMissingLineGame()" class="clickable desk-group">
+                <rect x="450" y="200" width="300" height="20" fill="#A0826D"/>
+                <rect x="460" y="220" width="40" height="100" fill="#8B7355"/>
+                <rect x="700" y="220" width="40" height="100" fill="#8B7355"/>
+                <!-- Diary -->
+                <rect x="550" y="165" width="80" height="30" fill="#8B4513" rx="2"/>
+                <line x1="590" y1="165" x2="590" y2="195" stroke="#654321" stroke-width="2"/>
+                <text x="590" y="185" text-anchor="middle" font-family="Arial" font-size="10" fill="#f5e6d3">Diary</text>
+            </g>
+            
+            <!-- Small Decorations -->
+            <circle cx="200" cy="470" r="8" fill="#ff9ecd"/>
+            <circle cx="320" cy="475" r="6" fill="#ff9ecd"/>
+        </svg>
+        
+        <!-- Scene Navigation Button -->
+        <button class="scene-nav-btn" onclick="goToOutdoorScene()">← Go Outside</button>
+    </div>
+
+    <!-- ========== TIMELINE MODAL ========== -->
+    <div id="timelineModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="close-btn" onclick="closeModal('timelineModal')">&times;</div>
+            <h2>💕 Our Journey Together 💕</h2>
+            <div id="timelineContent" class="timeline-container"></div>
+            <div class="modal-form">
+                <h3>Add New Milestone</h3>
+                <input type="date" id="timelineDate" placeholder="Date">
+                <input type="text" id="timelineTitle" placeholder="Title">
+                <textarea id="timelineDescription" placeholder="Description"></textarea>
+                <button onclick="addTimelineEntry()">Add to Timeline</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MEMORY GALLERY MODAL ========== -->
+    <div id="memoryModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="close-btn" onclick="closeModal('memoryModal')">&times;</div>
+            <h2>🌟 Memory Gallery 🌟</h2>
+            <div id="memoryContent" class="memory-grid"></div>
+            <div class="modal-form">
+                <h3>Add New Memory</h3>
+                <input type="text" id="memoryTitle" placeholder="Memory Title">
+                <textarea id="memoryDescription" placeholder="Describe this beautiful memory..."></textarea>
+                <input type="date" id="memoryDate" placeholder="Date">
+                <button onclick="addMemory()">Save Memory</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== DREAM BOARD MODAL ========== -->
+    <div id="dreamModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="close-btn" onclick="closeModal('dreamModal')">&times;</div>
+            <h2>☁️ Our Dream Board ☁️</h2>
+            <div id="dreamContent" class="dream-container"></div>
+            <div class="modal-form">
+                <h3>Add New Dream</h3>
+                <textarea id="dreamText" placeholder="Share a dream we have together..."></textarea>
+                <button onclick="addDream()">Add Dream</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== LETTERS MODAL ========== -->
+    <div id="lettersModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="close-btn" onclick="closeModal('lettersModal')">&times;</div>
+            <h2>💌 Letters & Poems 💌</h2>
+            <div id="lettersContent" class="letters-container"></div>
+            <div class="modal-form">
+                <h3>Write New Letter</h3>
+                <input type="text" id="letterTitle" placeholder="Letter Title">
+                <textarea id="letterContent" placeholder="Pour your heart out..." rows="6"></textarea>
+                <button onclick="addLetter()">Send Letter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== BIRD COUNT MODAL ========== -->
+    <div id="birdCountModal" class="modal">
+        <div class="modal-content">
+            <div class="close-btn" onclick="closeModal('birdCountModal')">&times;</div>
+            <!-- 🔧 CUSTOMIZATION: Change bird count message here -->
+            <h2>🐦 Our Growing Family 🐦</h2>
+            <p class="bird-message">
+                Every special moment we share together brings us closer. 
+                Each bird represents a milestone in our journey of love.
+            </p>
+            <div class="bird-count-display">
+                <span class="bird-count-number" id="birdCountNumber">2</span>
+                <span class="bird-count-label">Birds</span>
+            </div>
+            <button onclick="incrementBirdCount()">Add Another Bird 💕</button>
+        </div>
+    </div>
+
+    <!-- ========== PERSONALITY MODAL (Sun/Moon) ========== -->
+    <div id="personalityModal" class="modal">
+        <div class="modal-content">
+            <div class="close-btn" onclick="closeModal('personalityModal')">&times;</div>
+            <h2 id="personalityTitle">✨ Your Light ✨</h2>
+            <p id="personalityText"></p>
+            <button onclick="closeModal('personalityModal')">Close</button>
+        </div>
+    </div>
+
+    <!-- ========== SHUFFLE GAME MODAL ========== -->
+    <div id="shuffleGameModal" class="modal">
+        <div class="modal-content game-modal">
+            <div class="close-btn" onclick="closeModal('shuffleGameModal')">&times;</div>
+            <h2>🎯 Cup Shuffle Game 🎯</h2>
+            <p>Find the hidden object! Watch the cups shuffle...</p>
+            <div class="shuffle-game-area">
+                <div class="game-cups">
+                    <div class="game-cup" onclick="selectCup(0)">
+                        <div class="cup-visual"></div>
+                        <span>Cup 1</span>
+                    </div>
+                    <div class="game-cup" onclick="selectCup(1)">
+                        <div class="cup-visual"></div>
+                        <span>Cup 2</span>
+                    </div>
+                    <div class="game-cup" onclick="selectCup(2)">
+                        <div class="cup-visual"></div>
+                        <span>Cup 3</span>
+                    </div>
+                </div>
+                <div class="floating-heart" id="floatingHeart">❤️</div>
+            </div>
+            <button id="shuffleBtn" onclick="startShuffle()">Start Game</button>
+            <p id="shuffleResult" class="game-result"></p>
+        </div>
+    </div>
+
+    <!-- ========== CARD GAME MODAL ========== -->
+    <div id="cardGameModal" class="modal">
+        <div class="modal-content game-modal">
+            <div class="close-btn" onclick="closeModal('cardGameModal')">&times;</div>
+            <h2>🃏 Love Card Reveal 🃏</h2>
+            <p>Click any card to reveal a special message!</p>
+            <div class="card-grid" id="cardGrid"></div>
+            <button onclick="resetCards()">Reset Cards</button>
+        </div>
+    </div>
+
+    <!-- ========== MISSING LINE GAME MODAL ========== -->
+    <div id="missingLineModal" class="modal">
+        <div class="modal-content game-modal">
+            <div class="close-btn" onclick="closeModal('missingLineModal')">&times;</div>
+            <h2>📖 Complete the Sentence 📖</h2>
+            <!-- 🔧 CUSTOMIZATION: Change sentence and answer here -->
+            <p class="game-instruction">Fill in the missing word to complete this romantic line:</p>
+            <div class="missing-line-game">
+                <p class="sentence-display">
+                    "You are the <input type="text" id="missingWord" placeholder="?" maxlength="15"> that brightens my darkest days."
+                </p>
+            </div>
+            <button onclick="checkMissingLine()">Check Answer</button>
+            <p id="missingLineResult" class="game-result"></p>
+        </div>
+    </div>
+
+    <!-- ========== WARM FEATURE MODAL ========== -->
+    <div id="warmFeatureModal" class="modal">
+        <div class="modal-content">
+            <div class="close-btn" onclick="closeModal('warmFeatureModal')">&times;</div>
+            <h2>🔥 Warm the Room 🔥</h2>
+            <p>Write a warm message to keep our love glowing</p>
+            <textarea id="warmMessageInput" placeholder="Your warm words..."></textarea>
+            <button onclick="addWarmMessage()">Add to Fire</button>
+            <div id="warmMessagesDisplay" class="warm-messages-container"></div>
+        </div>
+    </div>
+
+    <!-- ========== WINDOW FEATURE MODAL ========== -->
+    <div id="windowFeatureModal" class="modal">
+        <div class="modal-content large-modal window-modal">
+            <div class="close-btn" onclick="closeModal('windowFeatureModal')">&times;</div>
+            <h2>🪟 Window to Our Dreams 🪟</h2>
+            <div class="window-view">
+                <div class="breeze-animation">
+                    <span class="breeze-text">✨</span>
+                    <span class="breeze-text">💫</span>
+                    <span class="breeze-text">⭐</span>
+                </div>
+                <p class="window-message">Looking out at the world together, dreaming of all our tomorrows...</p>
+            </div>
+            <div class="modal-form">
+                <h3>Add a Window Message</h3>
+                <textarea id="windowMessageInput" placeholder="What do you see when you look through our window?"></textarea>
+                <button onclick="addWindowMessage()">Share Vision</button>
+            </div>
+            <div id="windowMessagesDisplay" class="window-messages-container"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

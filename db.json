@@ -1,0 +1,71 @@
+{
+  "dreams": [
+    {
+      "id": 1,
+      "text": "To travel the world together and see the Northern Lights",
+      "date": "2024-01-15T10:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "text": "Build a cozy home filled with laughter and love",
+      "date": "2024-01-20T14:20:00.000Z"
+    }
+  ],
+  "memories": [
+    {
+      "id": 1,
+      "title": "Our First Meeting",
+      "description": "The day our eyes first met and the world seemed to pause",
+      "date": "2023-03-15T18:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Sunset Walk",
+      "description": "Walking hand in hand as the sun painted the sky in golden hues",
+      "date": "2023-06-10T19:30:00.000Z"
+    }
+  ],
+  "letters": [
+    {
+      "id": 1,
+      "title": "A Letter to My Love",
+      "content": "Every moment with you feels like a beautiful dream. Your smile lights up my darkest days...",
+      "date": "2024-01-01T12:00:00.000Z"
+    }
+  ],
+  "warmMessages": [
+    {
+      "id": 1,
+      "text": "Your presence warms my heart more than any fire ever could",
+      "date": "2024-01-10T15:45:00.000Z"
+    }
+  ],
+  "windowMessages": [
+    {
+      "id": 1,
+      "text": "Looking at the stars, I see your eyes sparkling back at me",
+      "date": "2024-01-12T21:00:00.000Z"
+    }
+  ],
+  "birdCount": 2,
+  "timeline": [
+    {
+      "id": 1,
+      "date": "2023-03-15",
+      "title": "The Beginning",
+      "description": "Where our story started"
+    },
+    {
+      "id": 2,
+      "date": "2023-06-20",
+      "title": "First Adventure",
+      "description": "Our memorable trip to the mountains"
+    },
+    {
+      "id": 3,
+      "date": "2023-12-25",
+      "title": "Special Celebration",
+      "description": "A magical holiday together"
+    }
+  ]
+}
